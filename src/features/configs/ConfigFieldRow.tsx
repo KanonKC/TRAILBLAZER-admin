@@ -3,7 +3,7 @@
 import { RotateCcw } from "lucide-react";
 
 import { ConfigDraft, ConfigField } from "./types";
-import { BOOLEAN_LABELS, describeDefault, editedValue } from "./utils";
+import { BOOLEAN_LABELS, describeDefault, editedValue, formatDate, fromDateTimeInput, toDateTimeInput } from "./utils";
 import { SecretInput } from "./SecretInput";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,10 +13,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 // Radix Select does not allow an empty item value
 const USE_DEFAULT = "default";
-
-function formatDate(iso: string) {
-    return new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" });
-}
 
 function statusBadge(field: ConfigField, draft: ConfigDraft) {
     if (field.key in draft) return <Badge variant="outline">{draft[field.key] === null ? "Will reset" : "Unsaved"}</Badge>;
@@ -69,6 +65,24 @@ export function ConfigFieldRow({
                         <SelectItem value="false">{BOOLEAN_LABELS.false}</SelectItem>
                     </SelectContent>
                 </Select>
+            );
+        }
+        if (field.type === "datetime") {
+            return (
+                <InputGroup>
+                    <InputGroupInput
+                        id={field.key}
+                        type="datetime-local"
+                        // Without it the browser draws a black calendar icon on the dark theme
+                        className="dark:[color-scheme:dark]"
+                        value={toDateTimeInput(value)}
+                        onChange={(event) => onEdit(field, fromDateTimeInput(event.target.value))}
+                        aria-invalid={!!error}
+                    />
+                    <InputGroupAddon align="inline-end">
+                        <InputGroupText>Thai time</InputGroupText>
+                    </InputGroupAddon>
+                </InputGroup>
             );
         }
         const isNumber = field.type === "integer" || field.type === "decimal";
