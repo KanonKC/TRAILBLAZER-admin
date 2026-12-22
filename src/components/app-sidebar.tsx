@@ -1,6 +1,6 @@
 "use client"
 
-import { Users, LayoutGrid, LogOut } from "lucide-react";
+import { Users, LayoutGrid, LogOut, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -21,6 +21,7 @@ import { useAdminUser } from "@/components/admin-user-context";
 const NAV_ITEMS = [
     { title: "Users", href: "/users", icon: Users },
     { title: "Widget Types", href: "/widget-types", icon: LayoutGrid },
+    { title: "Config", href: "/config", icon: SlidersHorizontal },
 ];
 
 export function AppSidebar() {
