@@ -28,6 +28,7 @@ function toFormValues(widgetType: WidgetType): WidgetTypeFormValues {
         slug: widgetType.slug,
         display_name: widgetType.display_name,
         description: widgetType.description ?? "",
+        short_description: widgetType.short_description ?? "",
         cost: widgetType.cost,
         icon_url: widgetType.icon_url ?? "",
         theme_color: widgetType.theme_color ?? "",
@@ -194,6 +195,17 @@ export function WidgetTypeEditor({
                                 onChange={(e) => set("description", e.target.value)}
                                 rows={3}
                             />
+                            <p className="text-sm text-muted-foreground">Shown under the title on the widget&apos;s own page</p>
+                        </div>
+
+                        <div className="space-y-2">
+                            <Label htmlFor="short_description">Short Description</Label>
+                            <Input
+                                id="short_description"
+                                value={values.short_description}
+                                onChange={(e) => set("short_description", e.target.value)}
+                            />
+                            <p className="text-sm text-muted-foreground">Shown on the Widget Gallery card. If empty, the card shows the description.</p>
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
