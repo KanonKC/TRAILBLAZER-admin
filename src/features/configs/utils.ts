@@ -2,6 +2,19 @@ import { ConfigDraft, ConfigField } from "./types";
 
 export const BOOLEAN_LABELS: Record<string, string> = { true: "On", false: "Off" };
 
+/** The server always writes a datetime in Thai time, such as 2027-01-01T00:00:00+07:00. */
+export function toDateTimeInput(value: string): string {
+    return value.slice(0, "2027-01-01T00:00".length);
+}
+
+export function fromDateTimeInput(text: string): string {
+    return text && `${text}:00+07:00`;
+}
+
+export function formatDate(iso: string) {
+    return new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" });
+}
+
 /** What the form shows: the unsaved edit if there is one, else the saved value, else empty for "use the default". */
 export function editedValue(field: ConfigField, draft: ConfigDraft): string {
     return field.key in draft ? draft[field.key] ?? "" : field.override_value ?? "";
@@ -29,5 +42,6 @@ export function withReset(draft: ConfigDraft, field: ConfigField): ConfigDraft {
 export function describeDefault(field: ConfigField): string {
     if (!field.has_default) return "not set";
     if (field.type === "boolean") return BOOLEAN_LABELS[field.default_value ?? ""] ?? "";
+    if (field.type === "datetime" && field.default_value) return formatDate(field.default_value);
     return field.default_value ?? "";
 }

@@ -1,4 +1,4 @@
-export type ConfigFieldType = "string" | "url" | "secret" | "integer" | "decimal" | "boolean" | "cron";
+export type ConfigFieldType = "string" | "url" | "secret" | "integer" | "decimal" | "boolean" | "cron" | "datetime";
 
 export interface ConfigField {
     key: string;
